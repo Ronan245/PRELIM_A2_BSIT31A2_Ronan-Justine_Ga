@@ -1,0 +1,40 @@
+﻿@model (PRELIM_A2_BSIT31A2_Ronan_Justine_Ga.Models.Library library, List<PRELIM_A2_BSIT31A2_Ronan_Justine_Ga.Models.User> users)
+
+@{
+    var library = Model.library;
+    var users = Model.users;
+}
+
+<h2>Library</h2>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>ISBN</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>Publisher</th>
+            <th>Language</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in library.ListOfBooks)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.ISBN</td>
+                <td>@book.Author?.Name</td>
+                <td>@book.Genre</td>
+                <td>@book.PublicationYear</td>
+                <td>@book.Publisher</td>
+                <td>@book.Language</td>
+                <td>@(book.IsBorrowed ? "Borrowed" : "Available")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Library" asp-action="Privacy" class="btn btn-secondary mt-3">View Borrowed Books</a>
